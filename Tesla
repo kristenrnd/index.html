@@ -63,7 +63,7 @@
   document.getElementById("giveaway-form").addEventListener("submit", function(e) {
     e.preventDefault();
 
-    emailjs.sendForm("service_yx70h3e", "template_wlzpcj", this)
+    emailjs.sendForm("service_yx70h3e", "template_wlzpfcj", this)
       .then(function() {
         alert("Entry submitted successfully!");
       }, function(error) {
