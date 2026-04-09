@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tech Giveaway Hub</title>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #0d1117;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      margin-top: 50px;
+    }
+
+    input, textarea {
+      width: 80%;
+      padding: 12px;
+      margin: 10px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #00c853;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00a844;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎁 Tech Giveaway Hub</h1>
+  <p>Enter the giveaway below</p>
+
+  <form id="giveaway-form">
+    <input type="text" name="name" placeholder="Full Name" required><br>
+    <input type="email" name="email" placeholder="Email Address" required><br>
+    <textarea name="message" placeholder="Why should you win?" required></textarea><br>
+    <button type="submit">Enter Giveaway</button>
+  </form>
+</div>
+
+<script>
+  (function(){
+    emailjs.init("hxVNKbKOSY_7p97Yo");
+  })();
+
+  document.getElementById("giveaway-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.sendForm("service_yx70h3e", "template_wlzpcj", this)
+      .then(function() {
+        alert("Entry submitted successfully!");
+      }, function(error) {
+        alert("Submission failed.");
+      });
+  });
+</script>
+
+<!-- Tawk.to Live Chat (optional - add your ID later) -->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+// REPLACE THIS WITH YOUR TAWK ID IF YOU WANT LIVE CHAT
+s1.src='https://embed.tawk.to/YOUR_TAWK_ID/default';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+
+</body>
+</html>
